@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; background: #0B0B0B; }
+body { background: #0B0B0B; color: #EDE6DA; -webkit-font-smoothing: antialiased; }
+::selection { background: #DBB77E; color: #0B0B0B; }
+
+@layer components {
+  .eyebrow { @apply font-label text-[0.68rem] uppercase tracking-label text-gold; }
+  .btn-gold { @apply inline-flex items-center justify-center border border-gold bg-gold px-8 py-4 font-label text-[0.7rem] font-medium uppercase tracking-label text-ink transition-colors duration-500 hover:bg-transparent hover:text-gold; }
+  .btn-ghost { @apply inline-flex items-center justify-center border border-ivory/40 px-8 py-4 font-label text-[0.7rem] font-medium uppercase tracking-label text-ivory transition-colors duration-500 hover:border-gold hover:text-gold; }
+  .field { @apply w-full border-0 border-b border-ivory/25 bg-transparent px-0 py-3 font-sans text-sm text-ivory outline-none transition-colors placeholder:text-ivory/40 focus:border-gold; }
+  .field option { @apply bg-charcoal text-ivory; }
+}
+
+@keyframes scrollline {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.scroll-line { animation: scrollline 2.4s cubic-bezier(.65,0,.35,1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-line { animation: none; transform: scaleY(1); }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
