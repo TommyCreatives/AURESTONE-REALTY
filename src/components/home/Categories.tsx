@@ -16,29 +16,29 @@ const categories = [
 
 export default function Categories() {
   return (
-    <section className='bg-charcoal py-28 lg:py-36' aria-labelledby='cat-title'>
-      <div className='mx-auto max-w-[1500px] px-6 lg:px-12'>
-        <Reveal className='mb-16'>
-          <p className='eyebrow mb-4'>Explore by category</p>
-          <h2 id='cat-title' className='font-serif text-[clamp(2rem,4.5vw,4rem)] font-light leading-tight'>Every kind of exceptional property</h2>
+    <section className='bg-charcoal py-16 lg:py-24' aria-labelledby='cat-title'>
+      <div className='mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-12'>
+        <Reveal className='mb-10'>
+          <p className='eyebrow mb-3'>Explore by category</p>
+          <h2 id='cat-title' className='text-[clamp(1.35rem,2.4vw,1.9rem)] font-light leading-snug'>Every kind of <span className='font-script text-[1.45em] font-normal text-gold'>exceptional</span> property</h2>
         </Reveal>
-        <ul className='grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+        <ul className='grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4'>
           {categories.map((c, i) => (
             <li key={c.name}>
-              <Reveal delay={(i % 4) * 90}>
-                <Link href={c.href} className='group relative block aspect-[4/5] overflow-hidden border border-ivory/10 bg-ink'>
+              <Reveal delay={(i % 4) * 80}>
+                <Link href={c.href} className='group relative block aspect-[4/5] overflow-hidden rounded-lg border border-ivory/10 bg-ink'>
                   {c.img ? (
                     <>
-                      <Image src={image(c.img)} alt='' fill sizes='(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw' className='object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105' />
+                      <Image src={image(c.img)} alt='' fill sizes='(min-width:1024px) 25vw, 50vw' className='object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105' />
                       <div className='absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent' />
                     </>
                   ) : (
                     <div className='absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,#26221a_0%,#141210_70%)]' />
                   )}
-                  <div className='absolute inset-x-0 bottom-0 p-6'>
-                    <p className='eyebrow mb-2'>0{i + 1}</p>
-                    <h3 className='font-serif text-3xl text-ivory transition-colors duration-500 group-hover:text-gold'>{c.name}</h3>
-                    <span className='mt-4 block h-px w-8 bg-gold transition-all duration-700 group-hover:w-20' />
+                  <div className='absolute inset-x-0 bottom-0 p-4 sm:p-5'>
+                    <p className='eyebrow mb-1.5'>0{i + 1}</p>
+                    <h3 className='text-base font-medium text-ivory transition-colors duration-500 group-hover:text-gold sm:text-lg'>{c.name}</h3>
+                    <span className='mt-3 block h-px w-6 bg-gold transition-all duration-700 group-hover:w-14' />
                   </div>
                 </Link>
               </Reveal>

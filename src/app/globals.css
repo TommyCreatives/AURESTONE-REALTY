@@ -2,17 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; }
-html { scroll-behavior: smooth; background: #0B0B0B; }
-body { background: #0B0B0B; color: #EDE6DA; -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; background: #0B0B0B; font-size: 15px; }
+@media (max-width: 640px) { html { font-size: 14px; } }
+body { background: #0B0B0B; color: #EDE6DA; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 ::selection { background: #DBB77E; color: #0B0B0B; }
 
 @layer components {
-  .eyebrow { @apply font-label text-[0.68rem] uppercase tracking-label text-gold; }
-  .btn-gold { @apply inline-flex items-center justify-center border border-gold bg-gold px-8 py-4 font-label text-[0.7rem] font-medium uppercase tracking-label text-ink transition-colors duration-500 hover:bg-transparent hover:text-gold; }
-  .btn-ghost { @apply inline-flex items-center justify-center border border-ivory/40 px-8 py-4 font-label text-[0.7rem] font-medium uppercase tracking-label text-ivory transition-colors duration-500 hover:border-gold hover:text-gold; }
-  .field { @apply w-full border-0 border-b border-ivory/25 bg-transparent px-0 py-3 font-sans text-sm text-ivory outline-none transition-colors placeholder:text-ivory/40 focus:border-gold; }
+  .eyebrow { @apply font-label text-[0.62rem] font-medium uppercase tracking-[0.2em] text-gold; }
+  .eyebrow-dark { @apply font-label text-[0.62rem] font-medium uppercase tracking-[0.2em] text-gold-deep; }
+  .btn-gold { @apply inline-flex items-center justify-center rounded-full border border-gold bg-gold px-6 py-3 font-label text-[0.68rem] font-medium uppercase tracking-[0.16em] text-ink transition-colors duration-500 hover:bg-transparent hover:text-gold; }
+  .btn-ghost { @apply inline-flex items-center justify-center rounded-full border border-ivory/40 px-6 py-3 font-label text-[0.68rem] font-medium uppercase tracking-[0.16em] text-ivory transition-colors duration-500 hover:border-gold hover:text-gold; }
+  .btn-dark { @apply inline-flex items-center justify-center rounded-full border border-ink bg-ink px-7 py-3 font-label text-[0.68rem] font-medium uppercase tracking-[0.16em] text-ivory transition-colors duration-500 hover:border-gold-deep hover:bg-gold-deep; }
+  .btn-outline-dark { @apply inline-flex items-center justify-center rounded-full border border-ink/30 px-6 py-3 font-label text-[0.68rem] font-medium uppercase tracking-[0.16em] text-ink transition-colors duration-500 hover:border-gold-deep hover:text-gold-deep; }
+  .field { @apply w-full border-0 border-b border-ivory/25 bg-transparent px-0 py-2.5 text-sm text-ivory outline-none transition-colors placeholder:text-ivory/40 focus:border-gold; }
   .field option { @apply bg-charcoal text-ivory; }
+  .field-light { @apply w-full rounded-none border-0 border-b border-ink/15 bg-transparent px-0 py-2 text-sm text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-gold-deep; }
+  .field-light option { @apply bg-white text-ink; }
 }
 
 @keyframes scrollline {

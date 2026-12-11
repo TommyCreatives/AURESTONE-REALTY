@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Manrope, Montserrat } from 'next/font/google';
+import { Poppins, Pinyon_Script } from 'next/font/google';
 import './globals.css';
 import Preloader from '@/components/layout/Preloader';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 
-const cormorant = Cormorant_Garamond({ subsets: ['latin'], weight: ['300', '400', '500', '600'], variable: '--font-cormorant', display: 'swap' });
-const manrope = Manrope({ subsets: ['latin'], weight: ['300', '400', '500', '600'], variable: '--font-manrope', display: 'swap' });
-const montserrat = Montserrat({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-montserrat', display: 'swap' });
+const poppins = Poppins({ subsets: ['latin'], weight: ['300', '400', '500', '600'], variable: '--font-poppins', display: 'swap' });
+const script = Pinyon_Script({ subsets: ['latin'], weight: '400', variable: '--font-script', display: 'swap' });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aurestone-realty.vercel.app';
 
@@ -30,8 +29,8 @@ export const viewport: Viewport = { themeColor: '#0B0B0B', width: 'device-width'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable} ${montserrat.variable}`}>
-      <body className="font-sans font-light">
+    <html lang='en' className={`${poppins.variable} ${script.variable}`}>
+      <body className='font-sans text-[0.9rem] font-light'>
         <Preloader />
         <Navbar />
         <main>{children}</main>

@@ -1,5 +1,7 @@
 import type { Config } from 'tailwindcss';
 
+const poppins = ['var(--font-poppins)', 'system-ui', 'sans-serif'];
+
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
@@ -12,11 +14,12 @@ const config: Config = {
         soft: '#FAF8F5',
       },
       fontFamily: {
-        serif: ['var(--font-cormorant)', 'Georgia', 'serif'],
-        sans: ['var(--font-manrope)', 'system-ui', 'sans-serif'],
-        label: ['var(--font-montserrat)', 'system-ui', 'sans-serif'],
+        sans: poppins,
+        serif: poppins,
+        label: poppins,
+        script: ['var(--font-script)', 'cursive'],
       },
-      letterSpacing: { wordmark: '0.28em', label: '0.22em' },
+      letterSpacing: { wordmark: '0.26em', label: '0.18em' },
     },
   },
   plugins: [],

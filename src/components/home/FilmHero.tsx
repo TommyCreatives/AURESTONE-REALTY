@@ -54,7 +54,7 @@ export default function FilmHero() {
 
     const ctx = gsap.context(() => {
       const enter = () => {
-        gsap.fromTo('.hero-in', { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 1.1, stagger: 0.14, ease: 'power3.out' });
+        gsap.fromTo('.hero-in', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 1.1, stagger: 0.14, ease: 'power3.out' });
       };
       if (document.documentElement.dataset.preloader === 'done') enter();
       else window.addEventListener('ar:preloader-done', enter, { once: true });
@@ -83,7 +83,7 @@ export default function FilmHero() {
         },
       });
 
-      tl.to('.hero-copy', { opacity: 0, y: -50, duration: 0.3 }, 0.05);
+      tl.to('.hero-copy', { opacity: 0, y: -40, duration: 0.3 }, 0.05);
       tl.to('[data-hint]', { opacity: 0, duration: 0.2 }, 0.05);
 
       layers.forEach((layer, i) => {
@@ -95,9 +95,9 @@ export default function FilmHero() {
         const i = idx + 1;
         const s = i - 1;
         const title = cap.querySelector('[data-captitle]');
-        tl.fromTo(cap, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25 }, s + 0.3);
+        tl.fromTo(cap, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.25 }, s + 0.3);
         if (title) tl.fromTo(title, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.4 }, s + 0.3);
-        if (i < n - 1) tl.to(cap, { opacity: 0, y: -30, duration: 0.15 }, s + 0.85);
+        if (i < n - 1) tl.to(cap, { opacity: 0, y: -24, duration: 0.15 }, s + 0.85);
       });
 
       tl.to({}, { duration: 0.6 }, n - 1 + 0.35);
@@ -123,21 +123,21 @@ export default function FilmHero() {
             src={i === 0 ? video(c.clip) : undefined}
             data-src={video(c.clip)}
           />
-          <div className='absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-ink/60' />
+          <div className='absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-ink/55' />
         </div>
       ))}
 
-      <div className='hero-copy absolute inset-0 z-10 flex items-end pb-32 pt-40 lg:items-center lg:pb-0'>
-        <div className='mx-auto w-full max-w-[1500px] px-6 lg:px-12'>
-          <p className='hero-in eyebrow mb-8 opacity-0'>Property. Elevated.</p>
-          <h1 className='font-serif font-light leading-[0.98] text-ivory'>
-            <span className='hero-in block text-[clamp(2.6rem,7.2vw,6.6rem)] opacity-0'>BEYOND PROPERTY.</span>
-            <span className='hero-in mt-2 block text-[clamp(1.6rem,4.2vw,3.9rem)] italic text-gold opacity-0'>A HIGHER STANDARD OF LIVING.</span>
+      <div className='hero-copy absolute inset-0 z-10 flex items-end pb-28 pt-32 lg:items-center lg:pb-0'>
+        <div className='mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12'>
+          <p className='hero-in eyebrow mb-5 opacity-0'>Property. Elevated.</p>
+          <h1 className='max-w-xl text-ivory'>
+            <span className='hero-in block text-[clamp(1.6rem,3.8vw,3rem)] font-medium leading-[1.1] tracking-tight opacity-0'>BEYOND PROPERTY.</span>
+            <span className='hero-in mt-1 block font-script text-[clamp(2rem,4.6vw,3.6rem)] font-normal leading-[1.15] text-gold opacity-0'>A higher standard of living.</span>
           </h1>
-          <p className='hero-in mt-10 max-w-xl text-base leading-relaxed text-ivory/80 opacity-0 md:text-lg'>
+          <p className='hero-in mt-6 max-w-md text-[0.85rem] leading-relaxed text-ivory/80 opacity-0 md:text-sm'>
             Discover exceptional properties, extraordinary opportunities and a more elevated approach to real estate with AURESTONE REALTY.
           </p>
-          <div className='hero-in mt-12 flex flex-col gap-4 opacity-0 sm:flex-row'>
+          <div className='hero-in mt-8 flex flex-col gap-3 opacity-0 sm:flex-row'>
             <Link href='/properties' className='btn-gold'>Explore Properties</Link>
             <Link href='/about' className='btn-ghost'>Discover Aurestone</Link>
           </div>
@@ -147,12 +147,12 @@ export default function FilmHero() {
       {chapters.slice(1).map((c, idx) => {
         const last = idx === chapters.length - 2;
         return (
-          <div key={c.clip} data-cap className='pointer-events-none absolute inset-x-0 bottom-28 z-10 opacity-0 lg:bottom-32'>
-            <div className='mx-auto max-w-[1500px] px-6 lg:px-12'>
-              <p data-captitle className='font-serif text-[clamp(2.6rem,8vw,7rem)] italic font-light leading-none text-gold' style={{ clipPath: 'inset(0 100% 0 0)' }}>{c.title}</p>
-              <p className='mt-5 max-w-md text-base text-ivory/85 md:text-lg'>{c.line}</p>
+          <div key={c.clip} data-cap className='pointer-events-none absolute inset-x-0 bottom-24 z-10 opacity-0 lg:bottom-28'>
+            <div className='mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-12'>
+              <p data-captitle className='font-script text-[clamp(2.4rem,6.4vw,4.8rem)] font-normal leading-none text-gold' style={{ clipPath: 'inset(0 100% 0 0)' }}>{c.title}</p>
+              <p className='mt-3 max-w-sm text-[0.85rem] text-ivory/85 md:text-sm'>{c.line}</p>
               {last && (
-                <div className='pointer-events-auto mt-8 flex flex-col gap-4 sm:flex-row'>
+                <div className='pointer-events-auto mt-6 flex flex-col gap-3 sm:flex-row'>
                   <Link href='/properties' className='btn-gold'>Explore Properties</Link>
                   <Link href='/contact' className='btn-ghost'>Speak With Our Team</Link>
                 </div>
@@ -162,21 +162,21 @@ export default function FilmHero() {
         );
       })}
 
-      <div className='absolute bottom-8 left-6 z-20 flex items-center gap-4 font-label text-[0.65rem] tracking-label text-ivory/70 lg:left-12'>
+      <div className='absolute bottom-6 left-5 z-20 flex items-center gap-3 font-label text-[0.6rem] tracking-label text-ivory/70 sm:left-8 lg:left-12'>
         <span data-count className='text-gold'>01</span>
         <span>/ {String(chapters.length).padStart(2, '0')}</span>
-        <span className='relative block h-px w-24 bg-ivory/25 sm:w-36'>
+        <span className='relative block h-px w-20 bg-ivory/25 sm:w-32'>
           <span data-progress className='absolute inset-0 origin-left bg-gold' style={{ transform: 'scaleX(0)' }} />
         </span>
       </div>
 
-      <div data-hint className='absolute bottom-8 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-3 lg:flex' aria-hidden='true'>
-        <svg viewBox='0 0 40 40' className='h-9 w-9 text-gold' fill='none' stroke='currentColor' strokeWidth='1'>
+      <div data-hint className='absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex' aria-hidden='true'>
+        <svg viewBox='0 0 40 40' className='h-7 w-7 text-gold' fill='none' stroke='currentColor' strokeWidth='1'>
           <circle cx='20' cy='20' r='17' />
           <path d='M20 7 L24 20 L20 33 L16 20 Z' />
           <circle cx='20' cy='20' r='1.5' fill='currentColor' />
         </svg>
-        <span className='font-label text-[0.55rem] uppercase tracking-[0.4em] text-ivory/70'>Scroll to explore</span>
+        <span className='font-label text-[0.52rem] uppercase tracking-[0.35em] text-ivory/70'>Scroll to explore</span>
       </div>
     </section>
   );
