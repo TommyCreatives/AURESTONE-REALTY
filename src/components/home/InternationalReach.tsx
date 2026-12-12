@@ -4,13 +4,13 @@ import LazyVideo from '@/components/ui/LazyVideo';
 import SafeImage from '@/components/ui/SafeImage';
 import { image } from '@/lib/media';
 
-type Market = { country: string; currency: string; clip?: string; img?: string };
+type Market = { slug: string; country: string; currency: string; clip?: string; img?: string };
 
 const markets: Market[] = [
-  { country: 'Nigeria', currency: 'NGN', img: 'lagos-ikoyi-aerial-lowres' },
-  { country: 'United Kingdom', currency: 'GBP', clip: 'london-skyline-shard' },
-  { country: 'United States', currency: 'USD', img: 'new-york-night-skyline' },
-  { country: 'United Arab Emirates', currency: 'AED', clip: 'dubai-marina-waterfront' },
+  { slug: 'nigeria', country: 'Nigeria', currency: 'NGN', img: 'lagos-ikoyi-aerial-lowres' },
+  { slug: 'united-kingdom', country: 'United Kingdom', currency: 'GBP', clip: 'london-skyline-shard' },
+  { slug: 'united-states', country: 'United States', currency: 'USD', img: 'new-york-night-skyline' },
+  { slug: 'united-arab-emirates', country: 'United Arab Emirates', currency: 'AED', clip: 'dubai-marina-waterfront' },
 ];
 
 export default function InternationalReach() {
@@ -24,9 +24,9 @@ export default function InternationalReach() {
         </Reveal>
         <ul className='grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4'>
           {markets.map((m, i) => (
-            <li key={m.country}>
+            <li key={m.slug}>
               <Reveal delay={i * 90}>
-                <Link href={`/properties?country=${encodeURIComponent(m.country)}`} className='group relative block aspect-[3/4] overflow-hidden rounded-lg bg-charcoal'>
+                <Link href={`/locations/${m.slug}`} className='group relative block aspect-[3/4] overflow-hidden rounded-lg bg-charcoal'>
                   <div className='absolute inset-0'>
                     {m.clip && <LazyVideo name={m.clip} className='h-full w-full object-cover transition-transform duration-[1600ms] group-hover:scale-105' />}
                     {m.img && <SafeImage src={image(m.img)} className='h-full w-full object-cover transition-transform duration-[1600ms] group-hover:scale-105' />}

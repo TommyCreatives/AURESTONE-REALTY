@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { createPublicClient } from '@/lib/supabase/public';
 
 const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://aurestone-realty.vercel.app';
-const staticPaths = ['', '/properties', '/buy', '/rent', '/land', '/commercial', '/industrial', '/luxury', '/investments', '/property-management', '/services', '/about', '/contact', '/privacy-policy', '/terms'];
+const staticPaths = ['', '/properties', '/buy', '/rent', '/land', '/commercial', '/industrial', '/luxury', '/investments', '/property-management', '/services', '/about', '/contact', '/privacy-policy', '/terms', '/locations/nigeria', '/locations/united-kingdom', '/locations/united-states', '/locations/united-arab-emirates'];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

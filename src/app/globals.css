@@ -6,6 +6,7 @@ html { scroll-behavior: smooth; background: #0B0B0B; font-size: 15px; }
 @media (max-width: 640px) { html { font-size: 14px; } }
 body { background: #0B0B0B; color: #EDE6DA; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 ::selection { background: #DBB77E; color: #0B0B0B; }
+:focus-visible { outline: 1px solid #DBB77E; outline-offset: 3px; }
 
 @layer components {
   .eyebrow { @apply font-label text-[0.62rem] font-medium uppercase tracking-[0.2em] text-gold; }
@@ -31,5 +32,6 @@ body { background: #0B0B0B; color: #EDE6DA; overflow-x: clip; -webkit-font-smoot
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .scroll-line { animation: none; transform: scaleY(1); }
+  .animate-page-in { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

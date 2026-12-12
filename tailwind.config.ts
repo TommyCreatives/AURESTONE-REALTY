@@ -20,6 +20,8 @@ const config: Config = {
         script: ['var(--font-script)', 'cursive'],
       },
       letterSpacing: { wordmark: '0.26em', label: '0.18em' },
+      keyframes: { pagein: { from: { opacity: '0' }, to: { opacity: '1' } } },
+      animation: { 'page-in': 'pagein 0.6s ease-out both' },
     },
   },
   plugins: [],
