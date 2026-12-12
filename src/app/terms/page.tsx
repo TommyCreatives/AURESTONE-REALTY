@@ -9,7 +9,7 @@ const sections = [
   ['Prices and currencies', 'Prices are shown in the original currency of each listing. Any converted figures are indicative only.'],
   ['Intellectual property', 'Content on this website belongs to AURESTONE REALTY or its licensors and may not be reproduced without permission.'],
   ['Liability', 'To the extent permitted by law, we are not liable for losses arising from reliance on information on this website.'],
-  ['Governing law', 'Governing law and jurisdiction to be confirmed.'],
+  ['Changes', 'We may update these terms from time to time. Continued use of the website means you accept the updated terms.'],
 ];
 
 export default function TermsPage() {

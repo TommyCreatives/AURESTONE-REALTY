@@ -34,13 +34,9 @@ export default function Footer() {
           {col('Categories', [{ href: '/luxury', label: 'Luxury' }, { href: '/land', label: 'Land and Plots' }, { href: '/commercial', label: 'Commercial' }, { href: '/industrial', label: 'Industrial' }])}
           {col('Markets', [{ href: '/locations/nigeria', label: 'Nigeria' }, { href: '/locations/united-kingdom', label: 'United Kingdom' }, { href: '/locations/united-states', label: 'United States' }, { href: '/locations/united-arab-emirates', label: 'United Arab Emirates' }])}
           <div>
-            <h3 className='eyebrow mb-5'>Contact</h3>
-            <ul className='space-y-2.5 text-[0.82rem] text-ivory/55'>
-              <li>Email: to be confirmed</li>
-              <li>Phone: to be confirmed</li>
-              <li>Offices: to be confirmed</li>
-              <li><Link href='/contact' className='text-gold transition-colors hover:text-ivory'>Send an enquiry</Link></li>
-            </ul>
+            <h3 className='eyebrow mb-5'>Get in touch</h3>
+            <p className='mb-4 max-w-[14rem] text-[0.82rem] leading-relaxed text-ivory/55'>Tell us what you are looking for and we will respond personally.</p>
+            <Link href='/contact' className='btn-ghost px-5 py-2.5'>Contact us</Link>
           </div>
         </div>
       </div>
