@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { video } from '@/lib/media';
+import { image, video } from '@/lib/media';
 
 type Chapter = { clip: string; title?: string; line?: string };
 
@@ -120,6 +120,7 @@ export default function FilmHero() {
             muted loop playsInline aria-hidden='true'
             preload={i === 0 ? 'auto' : 'none'}
             autoPlay={i === 0}
+            poster={image(c.clip)}
             src={i === 0 ? video(c.clip) : undefined}
             data-src={video(c.clip)}
           />
