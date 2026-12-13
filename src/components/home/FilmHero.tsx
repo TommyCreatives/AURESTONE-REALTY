@@ -6,14 +6,14 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { image, video } from '@/lib/media';
 
-type Chapter = { clip: string; title?: string; line?: string };
+type Chapter = { clip: string; still?: boolean; title?: string; line?: string };
 
 const chapters: Chapter[] = [
-  { clip: 'villa-exterior-golden-hour' },
-  { clip: 'villa-facade-stone', title: 'From discovery…', line: 'Every journey begins with finding the right place.' },
+  { clip: 'villa-exterior-golden-hour', still: true },
+  { clip: 'villa-facade-stone', still: true, title: 'From discovery…', line: 'Every journey begins with finding the right place.' },
   { clip: 'agent-family-arrival', title: '…to viewing…', line: 'Private viewings, guided by people who know the property.' },
-  { clip: 'kitchen-marble-island', title: '…to the details…', line: 'Every finish and specification understood before you decide.' },
-  { clip: 'living-room-pool-view', title: '…to living…', line: 'Spaces chosen for how you want to live.' },
+  { clip: 'kitchen-marble-island', still: true, title: '…to the details…', line: 'Every finish and specification understood before you decide.' },
+  { clip: 'living-room-pool-view', still: true, title: '…to living…', line: 'Spaces chosen for how you want to live.' },
   { clip: 'agent-family-handover', title: '…to home.', line: 'Property. Elevated.' },
 ];
 
@@ -120,7 +120,7 @@ export default function FilmHero() {
             muted loop playsInline aria-hidden='true'
             preload={i === 0 ? 'auto' : 'none'}
             autoPlay={i === 0}
-            poster={image(c.clip)}
+            poster={c.still ? image(c.clip) : undefined}
             src={i === 0 ? video(c.clip) : undefined}
             data-src={video(c.clip)}
           />
